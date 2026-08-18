@@ -1,0 +1,752 @@
+/**
+* Premium UI Enhancement Layer
+* Loads AFTER main.css and only refines look & feel (shadows, motion,
+* glassmorphism, spacing, typography rhythm). No color variables are
+* changed, so the existing theme is fully preserved.
+*/
+
+/*--------------------------------------------------------------
+# Premium tokens (derived from existing variables — same theme)
+--------------------------------------------------------------*/
+:root {
+  --ease-premium: cubic-bezier(0.22, 1, 0.36, 1);
+  --shadow-sm: 0 2px 10px rgba(16, 35, 62, 0.06);
+  --shadow-md: 0 12px 28px rgba(16, 35, 62, 0.09), 0 2px 6px rgba(16, 35, 62, 0.06);
+  --shadow-lg: 0 24px 48px rgba(16, 35, 62, 0.14), 0 6px 16px rgba(16, 35, 62, 0.08);
+  --shadow-accent: 0 14px 32px color-mix(in srgb, var(--accent-color), transparent 72%);
+  --radius-md: 14px;
+  --radius-lg: 20px;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--accent-color), transparent 25%);
+  color: #fff;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--background-color);
+}
+::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--accent-color), transparent 55%);
+  border-radius: 10px;
+  border: 2px solid var(--background-color);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-color);
+}
+
+/*--------------------------------------------------------------
+# Body / ambient background — subtle premium depth
+--------------------------------------------------------------*/
+body {
+  background:
+    radial-gradient(circle at 8% 0%, color-mix(in srgb, var(--accent-color), transparent 88%), transparent 32%),
+    radial-gradient(circle at 92% 18%, color-mix(in srgb, var(--accent-color), transparent 92%), transparent 30%),
+    radial-gradient(circle at 50% 100%, color-mix(in srgb, var(--accent-color), transparent 94%), transparent 40%),
+    linear-gradient(180deg, #f8fbff 0%, var(--background-color) 100%);
+  letter-spacing: 0.1px;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  letter-spacing: -0.01em;
+  font-weight: 700;
+}
+
+/* Paragraph text only — smaller, more readable body copy.
+   Headings, buttons, nav links, and labels are untouched. */
+p {
+  font-size: 0.92rem;
+  line-height: 1.75;
+}
+
+/* --------------------------------------------------------------
+   Bold / heading text — sized down across the site.
+   Regular paragraph text above is left alone.
+-------------------------------------------------------------- */
+.header .logo h1 { font-size: 21px; }
+.hero h2 { font-size: 46px; }
+.hero p { font-size: 17px; }
+.section-title h2 { font-size: 12px; }
+.section-title p {
+  font-size: 0.85rem;
+  font-weight: 400;
+  line-height: 1.7;
+  max-width: 640px;
+  color: color-mix(in srgb, var(--default-color), transparent 15%);
+  text-align: center;
+}
+.stats .stats-item .purecounter { font-size: 36px; line-height: 1.2; }
+.about .content h2 { font-size: 20px; }
+.resume .resume-title { font-size: 21px; }
+.resume .resume-item h4 { font-size: 15px; }
+.resume .resume-item h5 { font-size: 14px; }
+.skills .skill-card h4 { font-size: 14px; }
+.portfolio .portfolio-meta h4 { font-size: 15px; }
+.services .service-item .title { font-size: 15px; }
+.services .cert-meta .title { font-size: 15px; }
+.testimonials .testimonial-item h3 { font-size: 16px; }
+.contact .info-item h3 { font-size: 15px; }
+.footer-brand h3 { font-size: 1.05rem; }
+.portfolio-details .portfolio-info h3 { font-size: 18px; }
+.portfolio-details .portfolio-description h2 { font-size: 21px; }
+.service-details h3 { font-size: 21px; }
+.service-details h4 { font-size: 16px; }
+
+a {
+  transition: color 0.3s var(--ease-premium), transform 0.3s var(--ease-premium);
+}
+
+/*--------------------------------------------------------------
+# Section rhythm
+--------------------------------------------------------------*/
+section, .section {
+  padding: 90px 0;
+  border-top: none;
+  position: relative;
+}
+
+/* Clear divider between every section (skipped on the very first section) */
+section:not(:first-of-type)::before,
+.section:not(:first-of-type)::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(85%, 1100px);
+  height: 1px;
+  background: linear-gradient(90deg,
+    transparent 0%,
+    color-mix(in srgb, var(--default-color), transparent 82%) 15%,
+    color-mix(in srgb, var(--accent-color), transparent 45%) 50%,
+    color-mix(in srgb, var(--default-color), transparent 82%) 85%,
+    transparent 100%);
+}
+
+.section-title {
+  padding-bottom: 50px;
+  text-align: left;
+}
+
+.section-title h2 {
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+  padding-bottom: 16px;
+  color: var(--accent-color);
+}
+
+.section-title h2:after {
+  width: 42px;
+  height: 3px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--accent-color), color-mix(in srgb, var(--accent-color), white 35%));
+}
+
+.section-title p {
+  font-family: var(--heading-font);
+  /* Keep longer introductions comfortably readable on laptop screens. */
+  max-width: 860px;
+  margin-right: auto;
+  font-size: clamp(1.05rem, 1.25vw, 1.25rem);
+  font-weight: 500;
+  color: var(--heading-color);
+  line-height: 1.7;
+  text-align: left;
+}
+
+.about .content p {
+  max-width: 760px;
+  text-align: left;
+}
+
+/*--------------------------------------------------------------
+# Sidebar / Header — glassmorphism
+--------------------------------------------------------------*/
+.header {
+  background: color-mix(in srgb, var(--background-color) 88%, transparent);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border-right: 1px solid color-mix(in srgb, var(--default-color), transparent 92%);
+  box-shadow: 4px 0 30px rgba(16, 35, 62, 0.05);
+}
+
+.header .profile-img img {
+  width: 128px;
+  border: none;
+  padding: 4px;
+  background: linear-gradient(135deg, var(--accent-color), color-mix(in srgb, var(--accent-color), white 45%));
+  box-shadow: var(--shadow-md), 0 0 0 6px color-mix(in srgb, var(--accent-color), transparent 90%);
+  transition: transform 0.4s var(--ease-premium);
+}
+
+.header .profile-img img:hover {
+  transform: scale(1.04) rotate(-1deg);
+}
+
+.header .logo h1 {
+  font-weight: 800;
+  background: linear-gradient(120deg, var(--heading-color), var(--accent-color));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.header .social-links a {
+  background: color-mix(in srgb, var(--default-color), transparent 93%);
+  border: 1px solid color-mix(in srgb, var(--default-color), transparent 88%);
+}
+
+.header .social-links a:hover {
+  background: var(--accent-color);
+  border-color: var(--accent-color);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-accent);
+}
+
+.header .header-toggle {
+  box-shadow: var(--shadow-accent);
+  width: 46px;
+  height: 46px;
+  font-size: 24px;
+  animation: header-toggle-pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes header-toggle-pulse {
+  0%, 100% { box-shadow: var(--shadow-accent); }
+  50% { box-shadow: 0 0 0 8px color-mix(in srgb, var(--accent-color), transparent 80%), var(--shadow-accent); }
+}
+
+@media (min-width: 1200px) {
+  .header-toggle { display: none; }
+}
+
+/*--------------------------------------------------------------
+# Navigation Menu — pill style active state
+--------------------------------------------------------------*/
+.navmenu a,
+.navmenu a:focus {
+  border-radius: 10px;
+  margin: 2px 0;
+  position: relative;
+  transition: background 0.3s var(--ease-premium), color 0.3s var(--ease-premium), transform 0.2s var(--ease-premium);
+}
+
+.navmenu a:hover {
+  background: color-mix(in srgb, var(--accent-color), transparent 92%);
+  transform: translateX(3px);
+}
+
+.navmenu .active,
+.navmenu .active:focus {
+  background: linear-gradient(90deg, color-mix(in srgb, var(--accent-color), transparent 85%), transparent);
+  font-weight: 600;
+}
+
+.navmenu .active .navicon,
+.navmenu .active:focus .navicon {
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--accent-color), transparent 40%));
+}
+
+/*--------------------------------------------------------------
+# Buttons — global premium treatment
+--------------------------------------------------------------*/
+.btn,
+.portfolio .btn.code-btn,
+.services .btn.cert-btn,
+.contact .php-email-form button[type=submit] {
+  border-radius: 50px !important;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  transition: transform 0.3s var(--ease-premium), box-shadow 0.3s var(--ease-premium), background 0.3s var(--ease-premium) !important;
+}
+
+.portfolio .btn.code-btn,
+.services .btn.cert-btn,
+.contact .php-email-form button[type=submit] {
+  background: linear-gradient(135deg, var(--accent-color), color-mix(in srgb, var(--accent-color), #000 12%)) !important;
+  box-shadow: var(--shadow-accent);
+  border: none !important;
+}
+
+.portfolio .btn.code-btn:hover,
+.services .btn.cert-btn:hover,
+.contact .php-email-form button[type=submit]:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 18px 36px color-mix(in srgb, var(--accent-color), transparent 62%);
+  background: linear-gradient(135deg, color-mix(in srgb, var(--accent-color), white 12%), var(--accent-color)) !important;
+}
+
+/* Contact form call-to-action */
+.contact .php-email-form .send-message-btn {
+  min-width: 178px;
+  padding: 13px 18px 13px 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  overflow: hidden;
+  color: #fff;
+  background: linear-gradient(135deg, #4c8df6 0%, #2767cb 100%) !important;
+  box-shadow: 0 12px 26px rgba(76, 141, 246, 0.32);
+}
+
+.contact .php-email-form .send-message-btn i {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.38);
+  font-size: 13px;
+  transition: transform 0.3s var(--ease-premium), background 0.3s var(--ease-premium);
+}
+
+.contact .php-email-form .send-message-btn:hover i {
+  transform: translate(3px, -2px) rotate(-12deg);
+  background: rgba(255, 255, 255, 0.28);
+}
+
+.contact .php-email-form .send-message-btn:hover {
+  background: linear-gradient(135deg, #5b9bff 0%, #2361c1 100%) !important;
+  box-shadow: 0 16px 32px rgba(76, 141, 246, 0.42);
+}
+
+.contact .php-email-form .send-message-btn:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--accent-color), transparent 55%);
+  outline-offset: 4px;
+}
+
+/*--------------------------------------------------------------
+# Hero Section
+--------------------------------------------------------------*/
+.hero:before {
+  background: linear-gradient(180deg,
+    color-mix(in srgb, var(--background-color), transparent 45%) 0%,
+    color-mix(in srgb, var(--background-color), transparent 75%) 55%,
+    color-mix(in srgb, var(--background-color), transparent 35%) 100%);
+}
+
+.hero h2 {
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  background: linear-gradient(120deg, var(--heading-color) 30%, var(--accent-color) 90%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: none;
+}
+
+.hero {
+  overflow: hidden;
+}
+
+.hero img {
+  transition: transform 8s ease-out;
+}
+
+.hero:hover img {
+  transform: scale(1.08);
+}
+
+.hero h2 {
+  transition: letter-spacing 0.4s var(--ease-premium), transform 0.4s var(--ease-premium);
+}
+
+.hero h2:hover {
+  letter-spacing: 0.5px;
+  transform: translateY(-2px);
+}
+
+.hero p span {
+  font-weight: 600;
+  border-bottom: 3px solid var(--accent-color);
+  padding-bottom: 2px;
+  transition: color 0.3s var(--ease-premium), border-color 0.3s var(--ease-premium);
+  cursor: default;
+}
+
+.hero p span:hover {
+  color: var(--accent-color);
+  border-color: color-mix(in srgb, var(--accent-color), white 30%);
+}
+
+/* Visible "View Sidebar" button at the top of the home page */
+.view-sidebar-btn {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  z-index: 50;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border: none;
+  border-radius: 50px;
+  font-family: var(--nav-font);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--contrast-color);
+  background: linear-gradient(135deg, var(--accent-color), color-mix(in srgb, var(--accent-color), #000 15%));
+  box-shadow: var(--shadow-accent);
+  cursor: pointer;
+  transition: transform 0.3s var(--ease-premium), box-shadow 0.3s var(--ease-premium);
+  animation: header-toggle-pulse 2.4s ease-in-out infinite;
+}
+
+.view-sidebar-btn i {
+  font-size: 18px;
+  line-height: 0;
+}
+
+.view-sidebar-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 18px 36px color-mix(in srgb, var(--accent-color), transparent 55%);
+}
+
+@media (min-width: 1200px) {
+  .view-sidebar-btn { display: none; }
+}
+
+.hero .social-links a {
+  transition: transform 0.3s var(--ease-premium), box-shadow 0.3s var(--ease-premium);
+}
+
+.hero .social-links a:hover {
+  transform: translateY(-4px) scale(1.06);
+  box-shadow: var(--shadow-accent);
+}
+
+/*--------------------------------------------------------------
+# Stats Section
+--------------------------------------------------------------*/
+.stats .stats-item {
+  background: var(--surface-color);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.35s var(--ease-premium), box-shadow 0.35s var(--ease-premium);
+}
+
+.stats .stats-item:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-md);
+}
+
+.stats .stats-item .purecounter {
+  background: linear-gradient(120deg, var(--heading-color), var(--accent-color));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/*--------------------------------------------------------------
+# Skills Section
+--------------------------------------------------------------*/
+.skills .skills-grid {
+  gap: 26px;
+}
+
+.skills .skill-card {
+  border-radius: var(--radius-lg);
+  border: 1px solid color-mix(in srgb, var(--default-color), transparent 92%);
+  box-shadow: var(--shadow-sm);
+  padding: 30px 18px 22px;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, var(--surface-color), color-mix(in srgb, var(--accent-color) 3%, var(--surface-color)));
+  transition: transform 0.4s var(--ease-premium), box-shadow 0.4s var(--ease-premium), border-color 0.4s var(--ease-premium);
+}
+
+/* Top accent bar that reveals on hover */
+.skills .skill-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--accent-color), color-mix(in srgb, var(--accent-color), white 40%));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s var(--ease-premium);
+}
+
+.skills .skill-card:hover::before {
+  transform: scaleX(1);
+}
+
+.skills .skill-card:hover {
+  transform: translateY(-10px) scale(1.03);
+  box-shadow: var(--shadow-lg);
+  border-color: color-mix(in srgb, var(--accent-color), transparent 55%);
+}
+
+.skills .skill-card .skill-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 14px;
+  border-radius: 50%;
+  font-size: 30px;
+  background: linear-gradient(135deg,
+    color-mix(in srgb, var(--accent-color), transparent 85%),
+    color-mix(in srgb, var(--accent-color), transparent 94%));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent-color), transparent 75%);
+  transition: transform 0.4s var(--ease-premium), box-shadow 0.4s var(--ease-premium), background 0.4s var(--ease-premium);
+}
+
+.skills .skill-card:hover .skill-icon {
+  transform: scale(1.14) rotate(-6deg);
+  background: linear-gradient(135deg, var(--accent-color), color-mix(in srgb, var(--accent-color), white 20%));
+  color: var(--contrast-color);
+  box-shadow: var(--shadow-accent);
+}
+
+.skills .skill-card h4 {
+  font-size: 16px;
+  letter-spacing: 0.2px;
+}
+
+.skills .skill-card .skill-sublist {
+  font-size: 13px;
+}
+
+.skills .soft-skill-card {
+  border-radius: var(--radius-lg);
+  border-style: dashed;
+  background: linear-gradient(180deg,
+    color-mix(in srgb, var(--accent-color) 5%, var(--surface-color)),
+    color-mix(in srgb, var(--accent-color) 2%, var(--surface-color)));
+}
+
+.skills .soft-skill-card .skill-icon {
+  background: linear-gradient(135deg,
+    color-mix(in srgb, var(--accent-color), transparent 90%),
+    color-mix(in srgb, var(--accent-color), transparent 96%));
+}
+
+/*--------------------------------------------------------------
+# Resume / Timeline
+--------------------------------------------------------------*/
+.resume .resume-title {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 8px;
+}
+
+.resume .resume-title:after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 36px;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--accent-color);
+}
+
+.resume .resume-item {
+  border-left: 2px solid color-mix(in srgb, var(--accent-color), transparent 60%);
+  padding-left: 24px;
+  transition: transform 0.3s var(--ease-premium);
+}
+
+.resume .resume-item:hover {
+  transform: translateX(4px);
+}
+
+.resume .resume-item h5 {
+  border-radius: 50px;
+  background: color-mix(in srgb, var(--accent-color), transparent 90%);
+  color: var(--accent-color);
+}
+
+.resume .resume-item::before {
+  width: 18px;
+  height: 18px;
+  left: -10px;
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent-color), transparent 85%);
+  transition: box-shadow 0.3s var(--ease-premium);
+}
+
+.resume .resume-item:hover::before {
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--accent-color), transparent 75%);
+}
+
+/*--------------------------------------------------------------
+# Portfolio Cards
+--------------------------------------------------------------*/
+.portfolio .portfolio-filters li {
+  border-radius: 50px !important;
+  font-weight: 600;
+  transition: all 0.3s var(--ease-premium);
+}
+
+.portfolio .portfolio-card,
+.services .cert-card {
+  border-radius: var(--radius-lg) !important;
+  border-color: color-mix(in srgb, var(--default-color), transparent 90%) !important;
+  box-shadow: var(--shadow-sm) !important;
+  transition: transform 0.4s var(--ease-premium), box-shadow 0.4s var(--ease-premium), border-color 0.4s var(--ease-premium) !important;
+}
+
+.portfolio .portfolio-card:hover,
+.services .cert-card:hover {
+  transform: translateY(-8px) !important;
+  box-shadow: var(--shadow-lg) !important;
+  border-color: color-mix(in srgb, var(--accent-color), transparent 55%) !important;
+}
+
+.portfolio .portfolio-media {
+  overflow: hidden;
+}
+
+.portfolio .portfolio-media img,
+.services .cert-media img {
+  transition: transform 0.6s var(--ease-premium);
+}
+
+.portfolio .portfolio-card:hover .portfolio-media img,
+.services .cert-card:hover .cert-media img {
+  transform: scale(1.08);
+}
+
+.services .cert-icon {
+  box-shadow: var(--shadow-accent);
+}
+
+/*--------------------------------------------------------------
+# Services (list style)
+--------------------------------------------------------------*/
+.services .service-item {
+  padding: 20px;
+  border-radius: var(--radius-md);
+  background: var(--surface-color);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.35s var(--ease-premium), box-shadow 0.35s var(--ease-premium);
+}
+
+.services .service-item:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-md);
+}
+
+.services .service-item .icon {
+  box-shadow: var(--shadow-accent);
+  transition: transform 0.4s var(--ease-premium), background 0.4s var(--ease-premium);
+}
+
+.services .service-item:hover .icon {
+  transform: rotate(-8deg) scale(1.08);
+}
+
+/*--------------------------------------------------------------
+# Testimonials
+--------------------------------------------------------------*/
+.testimonials .testimonial-item p {
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid color-mix(in srgb, var(--default-color), transparent 93%);
+}
+
+.testimonials .testimonial-img {
+  box-shadow: var(--shadow-accent);
+  border: 3px solid var(--surface-color);
+}
+
+/*--------------------------------------------------------------
+# Contact Section
+--------------------------------------------------------------*/
+.contact .info-wrap,
+.contact .php-email-form {
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md) !important;
+  border: 1px solid color-mix(in srgb, var(--default-color), transparent 93%);
+}
+
+.contact .info-item {
+  transition: transform 0.3s var(--ease-premium);
+}
+
+.contact .info-item:hover {
+  transform: translateX(4px);
+}
+
+.contact .info-item i {
+  transition: transform 0.35s var(--ease-premium), background 0.35s var(--ease-premium), color 0.35s var(--ease-premium);
+}
+
+.contact .info-item:hover i {
+  transform: scale(1.1) rotate(-6deg);
+  box-shadow: var(--shadow-accent);
+}
+
+.contact .php-email-form input[type=text],
+.contact .php-email-form input[type=email],
+.contact .php-email-form textarea {
+  border-radius: 10px;
+  transition: border-color 0.3s var(--ease-premium), box-shadow 0.3s var(--ease-premium);
+}
+
+.contact .php-email-form input[type=text]:focus,
+.contact .php-email-form input[type=email]:focus,
+.contact .php-email-form textarea:focus {
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent-color), transparent 85%);
+}
+
+/*--------------------------------------------------------------
+# Footer
+--------------------------------------------------------------*/
+.footer {
+  background: linear-gradient(180deg, rgba(76, 141, 246, 0.05), rgba(76, 141, 246, 0.1));
+  border-top: 1px solid color-mix(in srgb, var(--accent-color), transparent 75%);
+}
+
+.footer-social a {
+  transition: transform 0.3s var(--ease-premium), box-shadow 0.3s var(--ease-premium), background 0.3s var(--ease-premium);
+}
+
+/*--------------------------------------------------------------
+# Scroll top button
+--------------------------------------------------------------*/
+.scroll-top {
+  box-shadow: var(--shadow-accent);
+}
+
+.scroll-top:hover {
+  transform: translateY(-3px);
+}
+
+/*--------------------------------------------------------------
+# Responsive tweaks
+--------------------------------------------------------------*/
+@media (max-width: 1199px) {
+  .header {
+    box-shadow: none;
+  }
+}
+
+@media (max-width: 768px) {
+  section, .section {
+    padding: 60px 0;
+  }
+  .section-title p {
+    font-size: 1rem;
+    line-height: 1.65;
+  }
+}
